@@ -1,0 +1,33 @@
+<%- include('../partials/header.ejs') %>
+
+<h1>Edit Course: <%= course.title %></h1>
+
+<div class="card">
+  <form action="/courses/update/<%= course._id %>" method="POST">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" value="<%= course.title %>" required>
+    </div>
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="3"><%= course.description || '' %></textarea>
+    </div>
+    <div class="form-group">
+      <label for="price">Price ($)</label>
+      <input type="number" id="price" name="price" min="0" step="0.01" value="<%= course.price || '' %>">
+    </div>
+    <div class="form-group">
+      <label for="instructor">Instructor</label>
+      <select id="instructor" name="instructor">
+        <option value="">-- Select Instructor --</option>
+        <% instructors.forEach(instructor => { %>
+          <option value="<%= instructor._id %>" <%= course.instructor && course.instructor.toString() === instructor._id.toString() ? 'selected' : '' %>><%= instructor.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-success">Update Course</button>
+    <a href="/courses/<%= course._id %>" class="btn btn-warning">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer.ejs') %>

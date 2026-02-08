@@ -1,0 +1,33 @@
+<%- include('../partials/header.ejs') %>
+
+<h1>All Instructors</h1>
+<a href="/instructors/new" class="btn btn-success" style="margin-bottom: 15px;">+ Add Instructor</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Years of Experience</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% instructors.forEach(instructor => { %>
+      <tr>
+        <td><%= instructor.name %></td>
+        <td><%= instructor.email %></td>
+        <td><%= instructor.yearsOfExperience || 'N/A' %></td>
+        <td>
+          <a href="/instructors/<%= instructor._id %>" class="btn btn-primary">View</a>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<% if (instructors.length === 0) { %>
+  <p>No instructors yet. <a href="/instructors/new">Add one!</a></p>
+<% } %>
+
+<%- include('../partials/footer.ejs') %>

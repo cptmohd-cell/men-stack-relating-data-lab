@@ -1,0 +1,24 @@
+<%- include('../partials/header.ejs') %>
+
+<h1>Reviews for: <%= course.title %></h1>
+
+<a href="/courses/<%= course._id %>" class="btn btn-primary" style="margin-bottom: 15px;">Back to Course</a>
+
+<% if (course.reviews.length > 0) { %>
+  <% course.reviews.forEach(review => { %>
+    <div class="card review">
+      <p><strong><%= review.studentName %></strong></p>
+      <p class="stars">
+        <% for (let i = 0; i < review.rating; i++) { %>&#9733;<% } %><% for (let i = review.rating; i < 5; i++) { %>&#9734;<% } %>
+        (<%= review.rating %>/5)
+      </p>
+      <p><%= review.comment || 'No comment' %></p>
+    </div>
+  <% }) %>
+<% } else { %>
+  <div class="card">
+    <p>No reviews yet for this course.</p>
+  </div>
+<% } %>
+
+<%- include('../partials/footer.ejs') %>

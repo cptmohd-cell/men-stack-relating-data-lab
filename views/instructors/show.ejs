@@ -1,0 +1,12 @@
+<%- include('../partials/header.ejs') %>
+
+<h1><%= instructor.name %></h1>
+
+<div class="card">
+  <p><strong>Email:</strong> <%= instructor.email %></p>
+  <p><strong>Years of Experience:</strong> <%= instructor.yearsOfExperience || 'N/A' %></p>
+</div>
+
+<a href="/instructors" class="btn btn-primary">Back to Instructors</a>
+
+<%- include('../partials/footer.ejs') %>

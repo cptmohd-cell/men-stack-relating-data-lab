@@ -1,0 +1,24 @@
+<%- include('../partials/header.ejs') %>
+
+<h1>Add New Instructor</h1>
+
+<div class="card">
+  <form action="/instructors" method="POST">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+    <div class="form-group">
+      <label for="yearsOfExperience">Years of Experience</label>
+      <input type="number" id="yearsOfExperience" name="yearsOfExperience" min="0">
+    </div>
+    <button type="submit" class="btn btn-success">Create Instructor</button>
+    <a href="/instructors" class="btn btn-warning">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer.ejs') %>

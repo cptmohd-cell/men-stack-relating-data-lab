@@ -1,0 +1,59 @@
+<%- include('../partials/header.ejs') %>
+
+<h1><%= course.title %></h1>
+
+<div class="card">
+  <p><strong>Description:</strong> <%= course.description || 'No description' %></p>
+  <p><strong>Price:</strong> $<%= course.price || 0 %></p>
+  <p><strong>Instructor:</strong> 
+    <% if (course.instructor) { %>
+      <a href="/instructors/<%= course.instructor._id %>"><%= course.instructor.name %></a>
+    <% } else { %>
+      Unassigned
+    <% } %>
+  </p>
+</div>
+
+<a href="/courses/<%= course._id %>/edit" class="btn btn-warning">Edit Course</a>
+<form action="/courses/delete/<%= course._id %>" method="POST" class="inline">
+  <button type="submit" class="btn btn-danger">Delete Course</button>
+</form>
+<a href="/courses/<%= course._id %>/reviews" class="btn btn-primary">View All Reviews (<%= course.reviews.length %>)</a>
+<a href="/courses" class="btn btn-primary">Back to Courses</a>
+
+<hr>
+
+<h2>Add a Review</h2>
+<div class="card">
+  <form action="/courses/<%= course._id %>/reviews" method="POST">
+    <div class="form-group">
+      <label for="studentName">Student Name</label>
+      <input type="text" id="studentName" name="studentName" required>
+    </div>
+    <div class="form-group">
+      <label for="rating">Rating (1-5)</label>
+      <input type="number" id="rating" name="rating" min="1" max="5" required>
+    </div>
+    <div class="form-group">
+      <label for="comment">Comment</label>
+      <textarea id="comment" name="comment" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Submit Review</button>
+  </form>
+</div>
+
+<% if (course.reviews.length > 0) { %>
+  <h2>Recent Reviews</h2>
+  <% course.reviews.forEach(review => { %>
+    <div class="card review">
+      <p><strong><%= review.studentName %></strong></p>
+      <p class="stars">
+        <% for (let i = 0; i < review.rating; i++) { %>&#9733;<% } %><% for (let i = review.rating; i < 5; i++) { %>&#9734;<% } %>
+        (<%= review.rating %>/5)
+      </p>
+      <p><%= review.comment || 'No comment' %></p>
+    </div>
+  <% }) %>
+<% } %>
+
+<%- include('../partials/footer.ejs') %>

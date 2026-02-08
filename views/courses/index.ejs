@@ -1,0 +1,39 @@
+<%- include('../partials/header.ejs') %>
+
+<h1>All Courses</h1>
+<a href="/courses/new" class="btn btn-success" style="margin-bottom: 15px;">+ Add Course</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Instructor</th>
+      <th>Price</th>
+      <th>Reviews</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% courses.forEach(course => { %>
+      <tr>
+        <td><%= course.title %></td>
+        <td><%= course.instructor ? course.instructor.name : 'Unassigned' %></td>
+        <td>$<%= course.price || 0 %></td>
+        <td><%= course.reviews.length %></td>
+        <td>
+          <a href="/courses/<%= course._id %>" class="btn btn-primary">View</a>
+          <a href="/courses/<%= course._id %>/edit" class="btn btn-warning">Edit</a>
+          <form action="/courses/delete/<%= course._id %>" method="POST" class="inline">
+            <button type="submit" class="btn btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<% if (courses.length === 0) { %>
+  <p>No courses yet. <a href="/courses/new">Add one!</a></p>
+<% } %>
+
+<%- include('../partials/footer.ejs') %>
